@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School360 — School Management Platform</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; color: #0F172A; background: #F8FAFC; line-height: 1.5; }
+
+  /* ---------------------------------------------------------
+     SCREEN-ONLY LAYOUT WORKSPACE 
+     --------------------------------------------------------- */
+  .hero { background: linear-gradient(135deg, #1E1B4B 0%, #312E81 40%, #4338CA 100%); padding: 80px 60px; text-align: center; position: relative; overflow: hidden; color: #fff; box-shadow: inset 0 -10px 30px rgba(0,0,0,0.1); }
+  .hero::before { content: ''; position: absolute; top: -150px; right: -150px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, rgba(99,102,241,0) 70%); }
+  .hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(236,72,153,0.15) 0%, rgba(236,72,153,0) 70%); }
+  .hero-logo { font-size: 72px; font-weight: 900; letter-spacing: -3px; margin-bottom: 20px; position: relative; z-index: 1; text-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+  .hero-logo span:first-child { background: linear-gradient(to right, #F43F5E, #FB7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-logo span:last-child { background: linear-gradient(to right, #FFFFFF, #E2E8F0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-tagline { font-size: 24px; color: #E2E8F0; font-weight: 600; margin-bottom: 12px; position: relative; z-index: 1; letter-spacing: -0.5px; }
+  .hero-sub { font-size: 16px; color: #94A3B8; font-style: italic; position: relative; z-index: 1; }
+  .hero-divider { width: 120px; height: 5px; background: linear-gradient(90deg, #F43F5E, #6366F1); margin: 24px auto; border-radius: 10px; }
+
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); background: #FFFFFF; border-bottom: 2px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+  .stat-item { padding: 30px 20px; text-align: center; border-right: 1px solid #E2E8F0; }
+  .stat-item:last-child { border-right: none; }
+  .stat-val { font-size: 42px; font-weight: 900; line-height: 1; margin-bottom: 8px; }
+  .stat-lbl { font-size: 12px; color: #64748B; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .s1 { color: #E11D48; } .s2 { color: #4F46E5; } .s3 { color: #059669; } .s4 { color: #D97706; }
+
+  .section { padding: 60px 40px; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .section-container { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; }
+  .section-alt { background: #F1F5F9; border-bottom: 1px solid #E2E8F0; }
+  .section-dark { background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%); color: #F1F5F9; }
+  .section-teal { background: linear-gradient(135deg, #0D9488, #0F766E); color: #fff; }
+
+  .section-badge { display: inline-block; background: #FFE4E6; color: #E11D48; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; padding: 6px 16px; border-radius: 30px; margin-bottom: 16px; }
+  .section-badge-blue { background: #E0E7FF; color: #4F46E5; }
+  .section-badge-amber { background: #FEF3C7; color: #D97706; }
+  .section-title { font-size: 36px; font-weight: 900; margin-bottom: 12px; line-height: 1.15; letter-spacing: -1px; }
+  .section-container:not(.section-dark) .section-title { color: #1E293B; }
+  .section-rule { width: 60px; height: 5px; background: #E11D48; border-radius: 10px; margin: 20px 0 30px; }
+  .section-rule-blue { background: #4F46E5; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .screenshot-wrap { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -15px rgba(15,23,42,0.3), 0 0 50px -10px rgba(99,102,241,0.2); border: 1px solid #334155; }
+  .screenshot-dark { background: #0F172A; }
+  .screenshot-light { background: #FFFFFF; border: 1px solid #CBD5E1; }
+
+  /* MOCK DASHBOARD ELEMENTS */
+  .mock { font-size: 11px; }
+  .mock-topbar { background: #1E293B; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; }
+  .mock-topbar-left { color: #F1F5F9; font-weight: 800; font-size: 12px; }
+  .mock-topbar-right { color: #94A3B8; font-size: 11px; }
+  .mock-body { display: flex; }
+  .mock-sidebar { background: #1E293B; width: 110px; padding: 14px 0; flex-shrink: 0; }
+  .mock-nav-item { padding: 8px 16px; color: #94A3B8; font-size: 11px; font-weight: 600; }
+  .mock-nav-item.active { background: linear-gradient(90deg, #312E81, #1E293B); color: #818CF8; border-left: 3px solid #6366F1; font-weight: 700; }
+  .mock-main { flex: 1; background: #0F172A; padding: 20px; }
+  .mock-title { color: #FFFFFF; font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .mock-sub { color: #64748B; font-size: 11px; margin-bottom: 16px; }
+  .mock-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .mock-card { background: #1E293B; border-radius: 10px; padding: 12px; border: 1px solid #334155; }
+  .mock-card-val { font-size: 18px; font-weight: 900; margin-bottom: 4px; line-height: 1; }
+  .mock-card-lbl { color: #94A3B8; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+  .mock-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+  .mock-chart { background: #1E293B; border-radius: 10px; padding: 14px; border: 1px solid #334155; }
+  .mock-chart-title { color: #E2E8F0; font-size: 10px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 70px; padding: 0 4px; }
+  .bar { flex: 1; background: linear-gradient(to top, #4F46E5, #818CF8); border-radius: 4px 4px 0 0; }
+  .bar-labels { display: flex; gap: 8px; margin-top: 6px; padding: 0 4px; }
+  .bar-lbl { flex: 1; text-align: center; color: #64748B; font-size: 8px; }
+  .mock-trips { background: #1E293B; border-radius: 10px; padding: 14px; border: 1px solid #334155; }
+  .mock-trips-title { color: #E2E8F0; font-size: 10px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; }
+  .trip-row { background: #0F172A; border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #233149; }
+  .trip-name { color: #E2E8F0; font-size: 9px; font-weight: 600; }
+  .trip-live { color: #10B981; font-size: 9px; font-weight: 800; animation: pulse 2s infinite; }
+  .trip-sched { color: #64748B; font-size: 9px; font-weight: 600; }
+
+  /* DRIVER PORTAL */
+  .drv-topbar { background: #1E293B; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+  .drv-greeting { color: #fff; font-weight: 800; font-size: 13px; }
+  .drv-date { color: #94A3B8; font-size: 10px; }
+  .drv-badge { background: linear-gradient(135deg, #0D9488, #0F766E); color: #CCFBF1; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
+  .drv-pills { background: #1E293B; padding: 8px 14px; display: flex; gap: 8px; border-bottom: 1px solid #0F172A; }
+  .drv-pill { padding: 5px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+  .drv-pill-active { background: #0D9488; color: #fff; }
+  .drv-pill-inactive { border: 1px solid #334155; color: #64748B; }
+  .drv-header { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); padding: 16px 18px; border-bottom: 1px solid #233149; }
+  .drv-direction { color: #818CF8; font-size: 10px; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
+  .drv-route { color: #fff; font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+  .drv-meta { color: #94A3B8; font-size: 10px; margin-bottom: 14px; }
+  .drv-stats { display: grid; grid-template-columns: repeat(4, 1fr); background: #0F172A; border-radius: 8px; overflow: hidden; border: 1px solid #334155; }
+  .drv-stat { padding: 10px 4px; text-align: center; border-right: 1px solid #233149; }
+  .drv-stat:last-child { border-right: none; }
+  .drv-stat-val { font-size: 16px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .drv-stat-lbl { color: #64748B; font-size: 8px; text-transform: uppercase; font-weight: 700; }
+  .drv-progress-bar { height: 5px; background: #0F172A; margin-top: 12px; border-radius: 10px; overflow: hidden; border: 1px solid #233149; }
+  .drv-progress-fill { height: 100%; background: linear-gradient(90deg, #10B981, #34D399); width: 62%; }
+  .drv-stop-header { background: #1E293B; padding: 10px 18px; color: #60A5FA; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #233149; }
+  .drv-stop-num { background: #4F46E5; color: #fff; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; }
+  .drv-student { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-bottom: 1px solid #1E293B; }
+  .drv-student.boarded { background: rgba(16,185,129,0.08); }
+  .drv-av { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 800; flex-shrink: 0; }
+  .drv-stu-name { color: #E2E8F0; font-size: 11px; font-weight: 600; flex: 1; }
+  .drv-stu-adm { color: #64748B; font-size: 9px; }
+  .drv-btn { padding: 4px 10px; border-radius: 6px; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+  .drv-btn-boarded { background: rgba(6,95,70,0.4); color: #A7F3D0; border: 1px solid #065F46; }
+  .drv-btn-board { background: #1E293B; color: #94A3B8; border: 1px solid #334155; }
+  .drv-footer { background: #1E293B; padding: 12px; display: flex; gap: 10px; border-top: 1px solid #334155; }
+  .drv-footer-btn { flex: 1; padding: 10px; border-radius: 8px; text-align: center; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+  .drv-footer-all { background: linear-gradient(135deg, #312E81, #4338CA); color: #E0E7FF; border: 1px solid #4F46E5; }
+  .drv-footer-complete { background: linear-gradient(135deg, #065F46, #047857); color: #A7F3D0; border: 1px solid #065F46; }
+  .drv-bottom-nav { background: #1E293B; border-top: 1px solid #334155; display: flex; }
+  .drv-nav-item { flex: 1; padding: 10px 4px; text-align: center; font-size: 9px; color: #64748B; font-weight: 600; }
+  .drv-nav-item.active { color: #10B981; font-weight: 700; }
+
+  /* TIMETABLE MAP */
+  .tt-header { background: #F1F5F9; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; }
+  .tt-title { color: #0F172A; font-size: 14px; font-weight: 800; }
+  .tt-sub { color: #64748B; font-size: 10px; }
+  .tt-days { display: grid; grid-template-columns: 70px repeat(5, 1fr); background: #F8FAFC; border-bottom: 2px solid #E2E8F0; }
+  .tt-day-hdr { padding: 10px 4px; font-size: 9px; font-weight: 700; color: #475569; text-align: center; text-transform: uppercase; }
+  .tt-slot-row { display: grid; grid-template-columns: 70px repeat(5, 1fr); border-bottom: 1px solid #E2E8F0; }
+  .tt-time { padding: 10px 4px; font-size: 9px; font-weight: 700; color: #64748B; border-right: 1px solid #E2E8F0; background: #FAFAFA; text-align: center; display: flex; align-items: center; justify-content: center; }
+  .tt-cell { padding: 6px; border-right: 1px solid #E2E8F0; background: #FFFFFF; display: flex; flex-direction: column; justify-content: center; min-height: 50px; }
+  .tt-subject { font-size: 9px; font-weight: 800; padding: 3px 6px; border-radius: 4px; display: inline-block; text-align: center; text-transform: uppercase; }
+  .tt-teacher { font-size: 8px; color: #64748B; margin-top: 4px; font-weight: 600; text-align: center; }
+  .tt-break { background: #F8FAFC; display: flex; align-items: center; justify-content: center; }
+  .tt-break-lbl { font-size: 9px; color: #94A3B8; font-style: italic; font-weight: 700; }
+
+  /* MODULES GRID */
+  .modules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .module-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 24px; border-top-width: 4px; }
+  .module-icon { font-size: 30px; margin-bottom: 12px; display: inline-block; }
+  .module-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: #0F172A; }
+  .module-features { list-style: none; }
+  .module-features li { font-size: 13px; color: #475569; padding: 4px 0; display: flex; align-items: flex-start; gap: 8px; font-weight: 500; }
+  .module-features li::before { content: '✦'; font-size: 9px; margin-top: 2px; opacity: 0.7; }
+  
+  .card-blue { border-top-color: #3B82F6; color: #2563EB; }
+  .card-green { border-top-color: #10B981; color: #059669; }
+  .card-amber { border-top-color: #F59E0B; color: #D97706; }
+  .card-teal { border-top-color: #14B8A6; color: #0D9488; }
+  .card-purple { border-top-color: #8B5CF6; color: #7C3AED; }
+  .card-navy { border-top-color: #334155; color: #1E293B; }
+  .card-pink { border-top-color: #EC4899; color: #DB2777; }
+  .card-cyan { border-top-color: #06B6D4; color: #0891B2; }
+  .card-red { border-top-color: #EF4444; color: #DC2626; }
+
+  /* MATRIX ACCESS TABLES */
+  .table-wrap { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+  .roles-table { width: 100%; border-collapse: collapse; }
+  .roles-table th { background: #1E293B; color: #F1F5F9; padding: 14px 20px; text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+  .roles-table td { padding: 14px 20px; font-size: 13px; border-bottom: 1px solid #E2E8F0; }
+  .roles-table tr:last-child td { border-bottom: none; }
+  .roles-table tr:nth-child(even) td { background: #F8FAFC; }
+  .role-badge { display: inline-block; padding: 4px 12px; border-radius: 30px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+
+  /* GLASS GRID SYSTEM */
+  .p2-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .p2-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 24px; }
+  .p2-card-title { font-size: 16px; font-weight: 800; color: #FFFFFF; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+  .p2-card-sub { font-size: 12px; color: #94A3B8; margin-bottom: 16px; }
+  .p2-feature { font-size: 12px; color: #E2E8F0; padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+  .p2-feature::before { content: '✓'; color: #10B981; font-weight: 900; }
+  .p2-badge { display: inline-block; background: linear-gradient(135deg, #10B981, #059669); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+
+  /* TELEMETRY ARCHITECTURE */
+  .arch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+  .arch-icon { font-size: 36px; margin-bottom: 10px; }
+  .arch-title { font-size: 15px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
+  .arch-sub { font-size: 12px; color: #CCFBF1; opacity: 0.85; }
+  .arch-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .arch-pill-box { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; border: 1px solid rgba(255,255,255,0.1); }
+  .arch-pill-box h3 { font-size: 18px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
+  .arch-pill-box p { font-size: 12px; color: #E0F2FE; opacity: 0.9; }
+
+  /* CONNECT BUTTON PANELS */
+  .cta-section { background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #111827 100%); padding: 80px 40px; text-align: center; color: #fff; }
+  .cta-title { font-size: 36px; font-weight: 900; color: #fff; margin-bottom: 12px; letter-spacing: -1px; }
+  .cta-sub { font-size: 18px; color: #CBD5E1; margin-bottom: 30px; max-width: 650px; margin-left: auto; margin-right: auto; }
+  .cta-divider { width: 80px; height: 5px; background: #F43F5E; margin: 0 auto 35px; border-radius: 10px; }
+  .cta-contacts { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+  .cta-contact { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 14px 24px; border-radius: 12px; text-align: left; }
+  .cta-contact-icon { font-size: 24px; }
+  .cta-contact-label { font-size: 11px; color: #94A3B8; text-transform: uppercase; font-weight: 700; }
+  .cta-contact-value { font-size: 16px; font-weight: 700; color: #FDA4AF; }
+
+  .footer { background: #0F172A; padding: 24px 40px; text-align: center; border-top: 1px solid #1E293B; }
+  .footer p { color: #64748B; font-size: 13px; font-weight: 600; }
+
+  .intro-text p { font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 12px; font-weight: 500; }
+  .intro-bullets { list-style: none; margin-top: 20px; }
+  .intro-bullets li { font-size: 13px; color: #1E293B; padding: 8px 0; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #E2E8F0; font-weight: 600; }
+  .check { color: #E11D48; font-weight: 900; font-size: 14px; }
+
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+  /* ---------------------------------------------------------
+     STRICT ANTI-OVERLAP A4 PRINT LAYOUT ENGINE
+     --------------------------------------------------------- */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 14mm 10mm 14mm 10mm; /* Standard precise printing bounding edges */
+    }
+    
+    /* Global Reset to eliminate browser absolute element positioning bugs */
+    body, html {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-size: 11px !important;
+      line-height: 1.4 !important;
+      width: 210mm;
+      height: auto;
+    }
+
+    /* Core container forced tracking blocks—stops physical layout items cross-bleeding */
+    .section-container, .section-alt, .section-dark, .section-teal, .cta-section, .hero {
+      width: 100% !important;
+      float: none !important;
+      clear: both !important;
+      position: relative !important;
+      display: block !important;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      border: none !important;
+      padding: 20px 0 !important;
+      margin: 0 !important;
+      /* Prevent elements from being sliced in half horizontally */
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+
+    /* Inject forced hardware page-breaks after major high-impact components */
+    .hero, .section-alt, .section-container {
+      page-break-after: always !important;
+      break-after: always !important;
+    }
+
+    /* Adjust specific dark/vibrant panels back cleanly for visibility and contrast */
+    .hero { background: #1E1B4B !important; color: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 35px 20px !important; }
+    .hero-logo span:first-child, .hero-logo span:last-child { -webkit-text-fill-color: initial !important; background: none !important; color: #FFFFFF !important; }
+    .hero-logo span:first-child { color: #FB7185 !important; }
+    
+    .section-dark { background: #0F172A !important; color: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 30px 20px !important; }
+    .section-teal { background: #0F766E !important; color: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 30px 20px !important; }
+    .cta-section { background: #1E1B4B !important; color: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 35px 20px !important; }
+
+    /* De-nest nested grid arrays to flat linear layouts if they are prone to structural breaking */
+    .two-col {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 20px !important;
+    }
+    
+    .modules-grid { 
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important; 
+      gap: 12px !important; 
+    }
+    
+    .p2-grid { 
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important; 
+      gap: 12px !important; 
+    }
+    
+    .arch-grid { 
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important; 
+      gap: 12px !important; 
+    }
+    
+    .arch-pills { 
+      display: grid !important;
+      grid-template-columns: 1fr 1fr 1fr !important; 
+      gap: 10px !important; 
+      margin-top: 15px !important;
+    }
+
+    /* Layout component strict bounding overrides */
+    .screenshot-wrap {
+      box-shadow: none !important;
+      border: 1px solid #475569 !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      margin-top: 10px !important;
+    }
+    
+    .module-card {
+      box-shadow: none !important;
+      background: #FFFFFF !important;
+      border: 1px solid #CBD5E1 !important;
+      padding: 12px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    
+    .p2-card {
+      background: rgba(255,255,255,0.06) !important;
+      border: 1px solid #475569 !important;
+      padding: 12px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+
+    .table-wrap { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+    th { background: #1E293B !important; color: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tr:nth-child(even) td { background: #F8FAFC !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .stat-item { padding: 12px 5px !important; }
+    .stat-val { font-size: 28px !important; }
+    .section-title { font-size: 26px !important; }
+    
+    .cta-contacts { gap: 15px !important; }
+    .cta-contact { background: rgba(255,255,255,0.08) !important; padding: 8px 12px !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo">
+    <span>School</span><span>360</span>
+  </div>
+  <div class="hero-divider"></div>
+  <div class="hero-tagline">The Complete School Management Platform</div>
+  <div class="hero-sub">Purpose-built for modernization. Engineered for every school.</div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-val s1">12+</div><div class="stat-lbl">Modules</div></div>
+  <div class="stat-item"><div class="stat-val s2">15+</div><div class="stat-lbl">Staff Roles</div></div>
+  <div class="stat-item"><div class="stat-val s3">100%</div><div class="stat-lbl">Multi-Tenant SaaS</div></div>
+  <div class="stat-item"><div class="stat-val s4">∞</div><div class="stat-lbl">Schools Supported</div></div>
+</div>
+
+<div class="section-container">
+  <div class="section two-col">
+    <div class="intro-text">
+      <div class="section-badge">Why School360</div>
+      <h2 class="section-title">A platform schools actually love using</h2>
+      <div class="section-rule"></div>
+      <p>School360 was built from the ground up for schools — not adapted from a generic business tool. Every feature was designed with teachers, drivers, and administrators in mind.</p>
+      <p>Unlike generic school ERPs, we support fluid work cycles, developmental tracking, and advanced milestone management — while remaining fully configurable for CBSE, ICSE, and international schools.</p>
+      <ul class="intro-bullets">
+        <li><span class="check">✦</span> Flexible work cycles alongside rigid periods — configurable per class</li>
+        <li><span class="check">✦</span> Developmental tracking with age-in-months precision</li>
+        <li><span class="check">✦</span> Real-time transport management with dedicated Driver Portal</li>
+        <li><span class="check">✦</span> Role-scoped views — every staff member sees exactly what they need</li>
+        <li><span class="check">✦</span> One platform, unlimited schools — true multi-tenant SaaS</li>
+      </ul>
+    </div>
+
+    <div class="screenshot-wrap screenshot-dark mock">
+      <div class="mock-topbar">
+        <div class="mock-topbar-left">School360 — Admin Portal</div>
+        <div class="mock-topbar-right">Admin User &nbsp; ●</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-sidebar">
+          <div class="mock-nav-item active">Dashboard</div>
+          <div class="mock-nav-item">Students</div>
+          <div class="mock-nav-item">Attendance</div>
+          <div class="mock-nav-item">Fees</div>
+          <div class="mock-nav-item">Classes</div>
+          <div class="mock-nav-item">Timetable</div>
+          <div class="mock-nav-item">Transport</div>
+          <div class="mock-nav-item">Staff</div>
+        </div>
+        <div class="mock-main">
+          <div class="mock-title">Dashboard</div>
+          <div class="mock-sub">Good morning, Admin · Monday 15 Jun 2026</div>
+          <div class="mock-cards">
+            <div class="mock-card"><div class="mock-card-val" style="color:#10B981">247</div><div class="mock-card-lbl">Students</div></div>
+            <div class="mock-card"><div class="mock-card-val" style="color:#6366F1">94%</div><div class="mock-card-lbl">Attendance</div></div>
+            <div class="mock-card"><div class="mock-card-val" style="color:#14B8A6">8</div><div class="mock-card-lbl">Live Trips</div></div>
+            <div class="mock-card"><div class="mock-card-val" style="color:#F59E0B">₹1.2L</div><div class="mock-card-lbl">Fees Due</div></div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-chart">
+              <div class="mock-chart-title">Weekly Attendance</div>
+              <div class="bars">
+                <div class="bar" style="height:92%"></div>
+                <div class="bar" style="height:88%"></div>
+                <div class="bar" style="height:95%"></div>
+                <div class="bar" style="height:97%"></div>
+                <div class="bar" style="height:91%"></div>
+              </div>
+              <div class="bar-labels">
+                <div class="bar-lbl">M</div><div class="bar-lbl">T</div><div class="bar-lbl">W</div><div class="bar-lbl">T</div><div class="bar-lbl">F</div>
+              </div>
+            </div>
+            <div class="mock-trips">
+              <div class="mock-trips-title">Today's Trips</div>
+              <div class="trip-row"><span class="trip-name">Route A – Koramangala</span><span class="trip-live">● LIVE</span></div>
+              <div class="trip-row"><span class="trip-name">Route B – Indiranagar</span><span class="trip-sched">Scheduled</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-alt">
+  <div class="section">
+    <div style="text-align:center; margin-bottom: 40px;">
+      <div class="section-badge section-badge-blue">Platform Modules</div>
+      <h2 class="section-title">Everything a school needs — integrated</h2>
+      <div class="section-rule" style="margin: 15px auto 0;"></div>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card card-blue">
+        <div class="module-icon">👩‍🎓</div>
+        <div class="module-title">Students</div>
+        <ul class="module-features">
+          <li>Multi-step enrolment wizard</li>
+          <li>Medical & allergy records</li>
+          <li>Emergency contacts</li>
+          <li>Class & section assignment</li>
+        </ul>
+      </div>
+      <div class="module-card card-green">
+        <div class="module-icon">✅</div>
+        <div class="module-title">Attendance</div>
+        <ul class="module-features">
+          <li>Daily class-wise marking</li>
+          <li>P / A / Late / Half-day</li>
+          <li>Teacher-scoped views</li>
+          <li>Weekly & monthly reports</li>
+        </ul>
+      </div>
+      <div class="module-card card-amber">
+        <div class="module-icon">💰</div>
+        <div class="module-title">Fees</div>
+        <ul class="module-features">
+          <li>Configurable fee structures</li>
+          <li>Invoice generation</li>
+          <li>Transport fee integration</li>
+          <li>Sibling & concession support</li>
+        </ul>
+      </div>
+      <div class="module-card card-teal">
+        <div class="module-icon">🏫</div>
+        <div class="module-title">Classes & Sections</div>
+        <ul class="module-features">
+          <li>Unlimited classes & sections</li>
+          <li>Class teacher assignment</li>
+          <li>Capacity management</li>
+          <li>Age group configuration</li>
+        </ul>
+      </div>
+      <div class="module-card card-purple">
+        <div class="module-icon">📅</div>
+        <div class="module-title">Timetable</div>
+        <ul class="module-features">
+          <li>Period & Work Cycle slots</li>
+          <li>Day-wise period templates</li>
+          <li>Subject-teacher auto-mapping</li>
+          <li>Conflict detection engine</li>
+        </ul>
+      </div>
+      <div class="module-card card-navy">
+        <div class="module-icon">👔</div>
+        <div class="module-title">Staff</div>
+        <ul class="module-features">
+          <li>Staff profiles & roles</li>
+          <li>Leave management system</li>
+          <li>Payroll & salary slips</li>
+          <li>Shift scheduling matrices</li>
+        </ul>
+      </div>
+      <div class="module-card card-amber">
+        <div class="module-icon">🚌</div>
+        <div class="module-title">Transport</div>
+        <ul class="module-features">
+          <li>Routes, stops & vehicles</li>
+          <li>Trip lifecycle management</li>
+          <li>Board & drop recording</li>
+          <li>Transport fee sync logs</li>
+        </ul>
+      </div>
+      <div class="module-card card-blue">
+        <div class="module-icon">💬</div>
+        <div class="module-title">Communication</div>
+        <ul class="module-features">
+          <li>School-wide announcements</li>
+          <li>Direct staff messaging</li>
+          <li>Circulars & custom notices</li>
+          <li>Role-based active routing</li>
+        </ul>
+      </div>
+      <div class="module-card card-green">
+        <div class="module-icon">🔬</div>
+        <div class="module-title">Observations</div>
+        <ul class="module-features">
+          <li>Advanced milestone tracking</li>
+          <li>Learning journals & stories</li>
+          <li>Photo evidence support</li>
+          <li>Progress timelines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-container">
+  <div class="section two-col">
+    <div class="screenshot-wrap screenshot-dark mock">
+      <div class="drv-topbar">
+        <div>
+          <div class="drv-greeting">Good morning, Sebastian</div>
+          <div class="drv-date">Sunday, 15 Jun 2026</div>
+        </div>
+        <div class="drv-badge">🚌 Driver</div>
+      </div>
+      <div class="drv-pills">
+        <div class="drv-pill drv-pill-active">🏫 Route A · LIVE</div>
+        <div class="drv-pill drv-pill-inactive">🏠 Route A · 3:30 PM</div>
+      </div>
+      <div class="drv-header">
+        <div class="drv-direction">🏫 Pickup — Home → School · KA01AB1234</div>
+        <div class="drv-route">Route A – Koramangala</div>
+        <div class="drv-meta">🕐 Started 8:04 AM &nbsp;&nbsp; 👥 8 students</div>
+        <div class="drv-stats">
+          <div class="drv-stat"><div class="drv-stat-val" style="color:#10B981">5</div><div class="drv-stat-lbl">Boarded</div></div>
+          <div class="drv-stat"><div class="drv-stat-val" style="color:#EF4444">3</div><div class="drv-stat-lbl">Pending</div></div>
+          <div class="drv-stat"><div class="drv-stat-val" style="color:#E2E8F0">8</div><div class="drv-stat-lbl">Total</div></div>
+          <div class="drv-stat"><div class="drv-stat-val" style="color:#F59E0B">62%</div><div class="drv-stat-lbl">Progress</div></div>
+        </div>
+        <div class="drv-progress-bar"><div class="drv-progress-fill"></div></div>
+      </div>
+      <div class="drv-stop-header">
+        <div class="drv-stop-num">1</div>Koramangala 5th Block &nbsp; · &nbsp; ETA 8:10 AM
+      </div>
+      <div class="drv-student boarded">
+        <div class="drv-av" style="background:#1D4ED8">AA</div>
+        <div class="drv-stu-name">Aarav Agarwal <span class="drv-stu-adm">ADM-001</span></div>
+        <div class="drv-btn drv-btn-boarded">✓ On</div>
+      </div>
+      <div class="drv-student">
+        <div class="drv-av" style="background:#7C3AED">DM</div>
+        <div class="drv-stu-name">Diya Mehta <span class="drv-stu-adm">ADM-002</span></div>
+        <div class="drv-btn drv-btn-board">Board</div>
+      </div>
+      <div class="drv-footer">
+        <div class="drv-footer-btn drv-footer-all">✓✓ All</div>
+        <div class="drv-footer-btn drv-footer-complete">🏁 Complete</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-badge section-badge-amber">Driver Portal</div>
+      <h2 class="section-title">The feature no other school ERP offers</h2>
+      <div class="section-rule" style="background:#D97706;"></div>
+      <p>Most school management systems completely ignore drivers. School360 ships a dedicated full-screen, dark-themed Driver Portal — designed for secure one-handed use on a mobile interface while actively handling logistics.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+        <div style="background:#F0FDF4; border-radius:10px; padding:12px; border: 1px solid #DCFCE7;">
+          <div style="font-size:13px; font-weight:800; color:#065F46; margin-bottom:4px;">🚌 Trip Tracking</div>
+          <div style="font-size:11px; color:#166534;">Live boarding progress, stop-by-stop, one-tap tracking profiles.</div>
+        </div>
+        <div style="background:#EFF6FF; border-radius:10px; padding:12px; border: 1px solid #DBEAFE;">
+          <div style="font-size:13px; font-weight:800; color:#1D4ED8; margin-bottom:4px;">📢 Broadcasts</div>
+          <div style="font-size:11px; color:#1E40AF;">Critical data synchronization vectors linked directly to desk managers.</div>
+        </div>
+      </div>
+
+      <div style="background:#F8FAFC; border-radius:10px; padding:15px; border-left:5px solid #D97706; border-top:1px solid #E2E8F0; border-right:1px solid #E2E8F0; border-bottom:1px solid #E2E8F0;">
+        <p style="font-size:13px; color:#334155; margin:0;"><strong>Role-based security:</strong> Drivers can only access logs for their specifically assigned routes. Internal isolation prevents cross-contamination of multi-tenant registries.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-alt">
+  <div class="section">
+    <div style="text-align:center; margin-bottom:35px;">
+      <div class="section-badge section-badge-blue">Smart Timetable</div>
+      <h2 class="section-title">Fluid Scheduling + Traditional Periods</h2>
+      <div class="section-rule" style="margin:15px auto 0; background:#4F46E5;"></div>
+    </div>
+
+    <div class="screenshot-wrap screenshot-light mock" style="margin-bottom:30px;">
+      <div class="tt-header">
+        <div><div class="tt-title">Timetable — Class 5 Section A</div><div class="tt-sub">2026-2027 · Standard Day Template</div></div>
+      </div>
+      <div class="tt-days">
+        <div class="tt-day-hdr" style="background:#F1F5F9;"></div>
+        <div class="tt-day-hdr">Mon</div><div class="tt-day-hdr">Tue</div><div class="tt-day-hdr">Wed</div><div class="tt-day-hdr">Thu</div><div class="tt-day-hdr">Fri</div>
+      </div>
+      <div class="tt-slot-row">
+        <div class="tt-time">08:00 08:45</div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#EFF6FF;color:#2563EB;">Maths</div><div class="tt-teacher">Ms. Priya</div></div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#F5F3FF;color:#7C3AED;">English</div><div class="tt-teacher">Ms. Uma</div></div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#ECFDF5;color:#059669;">Science</div><div class="tt-teacher">Mr. Raj</div></div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#FEF2F2;color:#DC2626;">Art</div><div class="tt-teacher">Ms. Rani</div></div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#FFF7ED;color:#EA580C;">Music</div><div class="tt-teacher">Mr. Arjun</div></div>
+      </div>
+      <div class="tt-slot-row">
+        <div class="tt-time">08:45 09:30</div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#F0FDFA;color:#0F766E;">Work Cycle</div><div class="tt-teacher">Ms. Priya</div></div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#EFF6FF;color:#2563EB;">Maths</div><div class="tt-teacher">Ms. Priya</div></div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#F5F3FF;color:#7C3AED;">English</div><div class="tt-teacher">Ms. Uma</div></div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#ECFDF5;color:#059669;">Science</div><div class="tt-teacher">Mr. Raj</div></div>
+        <div class="tt-cell"><div class="tt-subject" style="background:#F0FDFA;color:#0F766E;">Work Cycle</div><div class="tt-teacher">Ms. Priya</div></div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+      <div>
+        <div style="font-size:20px;margin-bottom:8px;">🗓️</div>
+        <div style="font-size:14px;font-weight:800;color:#1E293B;margin-bottom:4px;">Day-wise Templates</div>
+        <div style="font-size:12px;color:#64748B;line-height:1.5;">Each day can map to localized matrix templates—shortened schedules or customizable multi-tiered structures.</div>
+      </div>
+      <div>
+        <div style="font-size:20px;margin-bottom:8px;">👩‍🏫</div>
+        <div style="font-size:14px;font-weight:800;color:#1E293B;margin-bottom:4px;">Auto-Fill Allocation</div>
+        <div style="font-size:12px;color:#64748B;line-height:1.5;">Establish core subject assignments once; platform tracking handles automated teacher rosters and routing.</div>
+      </div>
+      <div>
+        <div style="font-size:20px;margin-bottom:8px;">⚠️</div>
+        <div style="font-size:14px;font-weight:800;color:#1E293B;margin-bottom:4px;">Conflict Detection</div>
+        <div style="font-size:12px;color:#64748B;line-height:1.5;">Algorithmic system validation alerts managers when double-booking operations occur across resources.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-container">
+  <div class="section">
+    <div style="text-align:center; margin-bottom:35px;">
+      <div class="section-badge">Access Control</div>
+      <h2 class="section-title">Role-Based Access — Precision Visibility Controls</h2>
+      <div class="section-rule" style="margin:15px auto 0;"></div>
+    </div>
+    <div class="table-wrap">
+      <table class="roles-table">
+        <thead>
+          <tr>
+            <th style="width:200px;">Role</th>
+            <th>Portal & Permissions Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="role-badge" style="background:#FFE4E6;color:#E11D48;">🏛️ Owner / Principal</span></td>
+            <td style="color:#334155;">Full platform orchestrations — all core modules, integrations, financial ledgers, and configurations.</td>
+          </tr>
+          <tr>
+            <td><span class="role-badge" style="background:#E0E7FF;color:#4F46E5;">👩‍🏫 Teacher</span></td>
+            <td style="color:#334155;">Class management interfaces, attendance rosters, progress journals, and filtered chat views.</td>
+          </tr>
+          <tr>
+            <td><span class="role-badge" style="background:#D1FAE5;color:#065F46;">🚌 Driver</span></td>
+            <td style="color:#334155;">Dedicated dark-mode portal access — restricted parameters specific to tracking, onboarding, and logistics.</td>
+          </tr>
+          <tr>
+            <td><span class="role-badge" style="background:#FEF3C7;color:#92400E;">💼 Accountant</span></td>
+            <td style="color:#334155;">Financial infrastructure tools — fee profiles, generation models, data queries, and payment reconciliation.</td>
+          </tr>
+          <tr>
+            <td><span class="role-badge" style="background:#F3E8FF;color:#6B21A8;">📋 Admissions</span></td>
+            <td style="color:#334155;">Enrolment pipeline configuration profiles, registration utilities, and identity processing portals.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="section-dark">
+  <div class="section">
+    <div style="text-align:center; margin-bottom:40px;">
+      <div style="display:inline-block; background:rgba(16,185,129,0.2); color:#34D399; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; padding:6px 18px; border-radius:30px; margin-bottom:16px;">Now Available</div>
+      <h2 class="section-title" style="color:#fff;">Phase 2 — Advanced Infrastructure</h2>
+      <div class="section-rule" style="background:#10B981; margin:15px auto 0;"></div>
+    </div>
+    <div class="p2-grid">
+      <div class="p2-card">
+        <div class="p2-card-title">📱 Parent Portal <span class="p2-badge">Live</span></div>
+        <div class="p2-card-sub">Unified touchpoint ecosystems linking parents to active tracking matrix systems securely.</div>
+        <div class="p2-feature">Child attendance logs</div>
+        <div class="p2-feature">Fee ledger tracking</div>
+        <div class="p2-feature">Transport location links</div>
+      </div>
+      <div class="p2-card">
+        <div class="p2-card-title">📍 GPS Telemetry <span class="p2-badge">Live</span></div>
+        <div class="p2-card-sub">High-precision map vectors keeping tracking streams transparent and accessible.</div>
+        <div class="p2-feature">Real-time vector streams</div>
+        <div class="p2-feature">Proximity warning alerts</div>
+        <div class="p2-feature">Historical replay charts</div>
+      </div>
+      <div class="p2-card">
+        <div class="p2-card-title">💬 WhatsApp API <span class="p2-badge">Live</span></div>
+        <div class="p2-card-sub">Automated outbound notifications piping system telemetry directly to user profiles.</div>
+        <div class="p2-feature">Attendance status loops</div>
+        <div class="p2-feature">Fee structure invoice logs</div>
+        <div class="p2-feature">Instant security pings</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-teal">
+  <div class="section">
+    <div style="text-align:center; margin-bottom:40px;">
+      <h2 class="section-title" style="color: #fff;">Enterprise-Grade Architecture</h2>
+      <div class="section-rule" style="background:rgba(255,255,255,0.4); margin:15px auto 0;"></div>
+    </div>
+    <div class="arch-grid">
+      <div class="arch-item">
+        <div class="arch-icon">⚡</div>
+        <div class="arch-title">Node.js 22</div>
+        <div class="arch-sub">High-throughput background async logic processing patterns.</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-icon">🅰️</div>
+        <div class="arch-title">Angular 21</div>
+        <div class="arch-sub">Reactive interface models maximizing front-end view states.</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-icon">🐘</div>
+        <div class="arch-title">PostgreSQL</div>
+        <div class="arch-sub">Robust relational data layers organizing tenant schemas.</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-icon">🔴</div>
+        <div class="arch-title">Redis Cache</div>
+        <div class="arch-sub">Sub-millisecond latency data streams handling metrics.</div>
+      </div>
+    </div>
+    <div class="arch-pills">
+      <div class="arch-pill-box">
+        <h3>Partition Tenants</h3>
+        <p>Organization accounts execute actions strictly behind secure server barriers.</p>
+      </div>
+      <div class="arch-pill-box">
+        <h3>RBAC + Cryptography</h3>
+        <p>Multi-layered validation keys authorize active staff permissions.</p>
+      </div>
+      <div class="arch-pill-box">
+        <h3>Production Standard</h3>
+        <p>Continuous database migration tracking structures record telemetry anomalies.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <div class="cta-title">Ready to transform your school?</div>
+  <div class="cta-sub">Book a personalized platform deep-dive — let us demonstrate how School360 adapts to your existing workflows.</div>
+  <div class="cta-divider"></div>
+  <div class="cta-contacts">
+    <div class="cta-contact">
+      <div class="cta-contact-icon">✉️</div>
+      <div>
+        <div class="cta-contact-label">Email Support</div>
+        <div class="cta-contact-value">info@ahamsys.com</div>
+      </div>
+    </div>
+    <div class="cta-contact">
+      <div class="cta-contact-icon">📞</div>
+      <div>
+        <div class="cta-contact-label">Phone Matrix</div>
+        <div class="cta-contact-value">+91 7090040515</div>
+      </div>
+    </div>
+    <div class="cta-contact">
+      <div class="cta-contact-icon">🌐</div>
+      <div>
+        <div class="cta-contact-label">Digital Gateway</div>
+        <div class="cta-contact-value">www.ahamsys.com</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© 2026 School360 &nbsp;·&nbsp; Powered by Ahamsys Consultancy Pvt Ltd, Bengaluru &nbsp;·&nbsp; All rights reserved</p>
+</div>
+
+</body>
+</html>
